@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@layer components {
+	.card {
+		@apply border-[1.5px] border-border rounded-lg w-full px-3 py-2 bg-white;
+	}
+	.hover-inverse {
+		@apply hover:bg-logo hover:text-background transition-all;
+	}
+	.main-container {
+		@apply w-full p-5 md:p-8 flex justify-center;
+	}
+
+	.main-page-container {
+		@apply w-full border-b border-border py-8 flex justify-center;
+	}
+
+	.main-page-section {
+		@apply w-full max-w-5xl flex flex-col gap-2 px-4 md:px-8;
+	}
+
+	.main-page-section .section-header {
+		@apply flex items-center gap-4;
+	}
+
+	.header-icon {
+		@apply bg-blue-100 text-logo h-9 aspect-square rounded-lg flex items-center justify-center;
+	}
+
+	.header-icon i {
+		@apply text-base;
+	}
+
+	.main-page-section .section-body label {
+		@apply text-sm;
+	}
+
+	.main-page-section .title-letter-list {
+		@apply flex flex-wrap justify-center gap-1;
+	}
+	.main-page-section a {
+		@apply text-center border-[1.5px] border-border rounded-lg px-3 py-2 text-sm bg-white hover:border-logo hover:text-logo hover:bg-blue-50 transition-all;
+	}
+	.main-page-section .genres-list {
+		@apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2;
+	}
+
+	.button-base {
+		@apply flex items-center justify-center rounded-lg px-3 py-2 bg-blue-700 text-white hover:bg-blue-800 gap-2;
+	}
+	.gray-capsule {
+		@apply flex justify-center items-center bg-gray-200 px-2 py-0.5 rounded-md text-xs;
+	}
+
+	#star-initials-tag {
+		@apply bg-blue-100 text-logo text-xl font-medium w-16 h-16 rounded-full flex items-center justify-center;
+	}
+
+	#cart-list .cart-item {
+		@apply p-5 flex items-center border-b border-border;
+	}
+	#cart-list .cart-item:last-child {
+		@apply border-b-0 border-transparent;
+	}
+
+}
+
+@theme {
+	--color-border: var(--color-neutral-200);
+	--color-primary: var(--color-black);
+	--color-muted-foreground: var(--color-neutral-500);
+	--color-background: var(--color-neutral-50);
+	--color-logo: var(--color-blue-800);
+}
+
+html,
+body {
+	font-family:
+		"Geist",
+		system-ui,
+		-apple-system,
+		sans-serif;
+	background-color: var(--color-background);
+}
+
+:root {
+	--font-light: 300;
+	--font-regular: 400;
+	--font-medium: 500;
+	--font-semibold: 600;
+	--font-bold: 700;
+
+	--screen-sm: 640px;
+	--screen-md: 768px;
+	--screen-lg: 1024px;
+}
+
+li {
+	list-style-type: none;
+}
+
+#top-movies-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	padding: 0;
+}
+
+.comma-list {
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.1rem 1rem;
+
+	a:hover {
+		color: var(--color-blue-700)
+	}
+
+	a::after {
+		content: ",";
+		margin-left: 0.2rem;
+	}
+
+	a:last-child::after {
+		content: "";
+	}
+}
+
+.detail-page-body {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.back-to-main-button {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: fit-content;
+	padding: 0.5rem 1rem;
+
+	span {
+		font-size: var(--text-sm);
+	}
+}
+.back-to-main-button:hover {
+	text-decoration: none;
+	background-color: var(--text-muted-foreground);
+	border-radius: 10px;
+}
+
+.autocomplete-suggestions {
+	background-color: white;
+	border-radius: 0.5rem;
+	border: 1px solid var(--color-border);
+}
+
+.autocomplete-suggestion {
+	cursor: pointer;
+	padding: 12px;
+}
+
+.autocomplete-selected {
+	background: var(--color-blue-50);
+}

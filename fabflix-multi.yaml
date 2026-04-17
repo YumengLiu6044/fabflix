@@ -1,0 +1,118 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fabflix-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fabflix-redis
+  template:
+    metadata:
+      labels:
+        app: fabflix-redis
+    spec:
+      containers:
+        - name: fabflix-redis-container
+          image: redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: redis
+              containerPort: 6379
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+spec:
+  selector:
+    app: fabflix-redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fabflix-movies
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fabflix-movies
+  template:
+    metadata:
+      labels:
+        app: fabflix-movies
+    spec:
+      containers:
+        - name: fabflix-movies-container
+          image: yumengliu13/cs122b-fabflix-movies:v2
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+      imagePullSecrets: # Specifies the secret to use for pulling the image (not needed for public images)
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fabflix-movies-service
+spec:
+  selector:
+    app: fabflix-movies
+  ports:
+    - name: http
+      port: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fabflix-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fabflix-auth
+  template:
+    metadata:
+      labels:
+        app: fabflix-auth
+    spec:
+      containers:
+        - name: murphy-login-container
+          image: yumengliu13/cs122b-fabflix-auth:v2
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+      imagePullSecrets:
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fabflix-auth-service
+spec:
+  selector:
+    app: fabflix-auth
+  ports:
+    - name: http
+      port: 8080
+  type: ClusterIP

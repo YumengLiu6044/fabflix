@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body class="p-0">
+		<main>
+			<div class="main-page-container">
+				<div class="main-page-section items-center space-y-5 py-15">
+					<h2 class="text-3xl md:text-5xl font-semibold">
+						Explore the World of Cinema
+					</h2>
+					<p class="text-xl text-muted-foreground text-center">
+						Search through thousands of movies, discover new genres,
+						and find information about your favorite actors and
+						directors.
+					</p>
+					<p class="text-muted-foreground font-light text-sm px-4 py-1 border border-border rounded-full">
+						<i class="bi bi-stars pr-2 text-logo"></i>Discover your next
+						favorite movie
+					</p>
+				</div>
+			</div>
+			<div class="main-page-container">
+				<div class="main-page-section">
+					<div class="section-header">
+						<div class="header-icon">
+							<i class="bi bi-search"></i>
+						</div>
+						<div>
+							<p class="text-xl font-semibold text-primary">
+								Search Movies
+							</p>
+
+							<p class="text-sm text-muted-foreground">
+								Find movies by title, year, director, or
+								starring actor
+							</p>
+						</div>
+					</div>
+
+					<form class="section-body space-y-3" id="search-form">
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+							<div class="flex flex-col gap-1">
+								<label for="title">Movie Title</label>
+								<input
+									class="card"
+									placeholder="Terminator"
+									name="fulltext"
+									id="title"
+								/>
+							</div>
+							<div class="flex flex-col gap-1">
+								<label for="year">Year</label>
+								<input
+									class="card"
+									type="number"
+									placeholder="1999"
+									accept="[0-9]"
+									max="2026"
+									min="1800"
+									name="year"
+									id="year"
+								/>
+							</div>
+							<div class="flex flex-col gap-1">
+								<label for="director">Director</label>
+								<input
+									class="card"
+									placeholder="Christopher Nolan"
+									name="director"
+									id="director"
+								/>
+							</div>
+							<div class="flex flex-col gap-1">
+								<label for="star">Star Name</label>
+								<input
+									class="card"
+									placeholder="Tom Hanks"
+									name="star"
+									id="star"
+								/>
+							</div>
+						</div>
+						<button class="button-base" type="submit">
+							<i class="bi bi-search"></i>
+							Search
+						</button>
+					</form>
+				</div>
+			</div>
+			<div class="main-page-container">
+				<div class="main-page-section">
+					<div class="section-header">
+						<div class="header-icon">
+							<i class="bi bi-bookmark"></i>
+						</div>
+						<div>
+							<p class="text-xl font-semibold text-primary">
+								Browse by Genre
+							</p>
+
+							<p class="text-sm text-muted-foreground">
+								Explore movies by your favorite categories
+							</p>
+						</div>
+					</div>
+
+					<div
+						class="section-body genres-list"
+						id="genres-list"
+					></div>
+				</div>
+			</div>
+			<div class="main-page-container">
+				<div class="main-page-section">
+					<div class="section-header">
+						<div class="header-icon">
+							<i class="bi bi-alphabet-uppercase"></i>
+						</div>
+						<div>
+							<p class="text-xl font-semibold text-primary">
+								Browse by Title
+							</p>
+
+							<p class="text-sm text-muted-foreground">
+								Find movies alphabetically or by special
+								characters
+							</p>
+						</div>
+					</div>
+
+					<div
+						class="section-body title-letter-list"
+						id="title-letter-list"
+					></div>
+				</div>
+			</div>
+		</main>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="../assets/js/index.js" type="module"></script>
+	</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body>
+		<div class="main-container">
+			<div class="w-full max-w-5xl space-y-5">
+				<!-- Toolbar -->
+				<div class="flex flex-col sm:flex-row justify-between text-sm">
+					<div class="flex items-center gap-4">
+						<a
+							href="./index.html"
+							class="card border-border w-auto flex items-center gap-2 hover-inverse font-medium"
+						>
+							<i class="bi bi-arrow-left"></i>
+							<p>Back to Search</p>
+						</a>
+						<p class="text-muted-foreground">
+							<span id="total-movies-tag">15</span> movies found
+						</p>
+					</div>
+
+					<div class="flex gap-4 items-center">
+						<label
+							for="sort-by-select"
+							class="text-muted-foreground"
+							>Sort By</label
+						>
+						<select
+							name="sort_by"
+							id="sort-by-select"
+							class="card w-auto"
+						>
+							<option value="rating-asc-title-asc">Rating asc, Title asc</option>
+							<option value="rating-asc-title-dsc">Rating asc, Title dsc</option>
+							<option value="rating-dsc-title-asc" selected>Rating dsc, Title asc</option>
+							<option value="rating-dsc-title-dsc">Rating dsc, Title dsc</option>
+							<option value="title-asc-rating-asc">Title asc, Rating asc</option>
+							<option value="title-asc-rating-dsc">Title asc, Rating dsc</option>
+							<option value="title-dsc-rating-asc">Title dsc, Rating asc</option>
+							<option value="title-dsc-rating-dsc">Title dsc, Rating dsc</option>
+						</select>
+					</div>
+				</div>
+
+				<!-- Filters -->
+				<div
+					class="flex flex-wrap items-center gap-4 text-sm"
+					id="filters-section"
+				>
+					<p class="text-muted-foreground">Filters:</p>
+					<div
+						class="flex flex-wrap items-center gap-2"
+						id="filters-list"
+					></div>
+					<button
+						class="card px-2 py-0.5 border-transparent w-auto hover-inverse text-xs"
+						id="clear-all-button"
+					>
+						Clear All
+					</button>
+				</div>
+
+				<!-- Movies -->
+				<div class="space-y-3" id="movies-list">
+				</div>
+
+				<!-- Pagination -->
+				<div class="flex justify-between">
+					<div
+						class="flex items-center gap-2 text-sm text-muted-foreground"
+					>
+						<label for="page-size-select">Show</label>
+						<select
+							class="text-primary border border-border rounded-md p-1"
+							name="page_size"
+							id="page-size-select"
+						>
+							<option value="10">10</option>
+							<option value="25">25</option>
+							<option value="50">50</option>
+							<option value="100">100</option>
+						</select>
+						<p>per page</p>
+					</div>
+
+					<div
+						class="flex items-center gap-2 text-muted-foreground text-sm"
+					>
+						<i
+							class="bi bi-chevron-double-left hover:text-primary"
+							id="first-page-button"
+						></i>
+						<i
+							class="bi bi-chevron-left hover:text-primary"
+							id="prev-page-button"
+						></i>
+						<p>
+							Page <span id="page-number-tag">1</span> of
+							<span id="total-page-count-tag">30</span>
+						</p>
+						<i
+							class="bi bi-chevron-right hover:text-primary"
+							id="next-page-button"
+						></i>
+						<i
+							class="bi bi-chevron-double-right hover:text-primary"
+							id="last-page-button"
+						></i>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="../assets/js/movies.js" type="module"></script>
+	</body>
+</html>

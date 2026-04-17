@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!--CSS-->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body>
+		<style>
+			h2 {
+				color: var(--color-muted-foreground);
+				text-transform: capitalize;
+				font-size: var(--text-sm);
+				font-weight: var(--font-weight-light);
+			}
+		</style>
+
+		<main class="main-container">
+			<div class="flex flex-col gap-4 max-w-3xl">
+				<div class="flex flex-col items-center w-full max-w-3xl gap-4">
+					<i
+						class="bi bi-check-circle w-20 h-20 bg-green-100 text-green-700 text-4xl rounded-full flex items-center justify-center"
+					></i>
+					<h1 class="text-3xl font-semibold">Order Confirmed!</h1>
+					<p class="text-muted-foreground">
+						Thank you for your purchase. Your order has been
+						successfully processed.
+					</p>
+					<div class="card flex flex-col p-6 text-sm">
+						<!-- Sale Id + Date -->
+						<div class="w-full space-y-4 text-sm">
+							<div class="flex justify-between">
+								<h2>SALE ID</h2>
+								<h2>DATE</h2>
+							</div>
+							<div class="flex justify-between">
+								<p id="sale-id-tag" class="text-base font-medium">
+									#8F3K9Q2A
+								</p>
+								<p id="sale-date-tag">Jan 26, 2026</p>
+							</div>
+						</div>
+	
+						<!-- Sale details -->
+						<div class="py-4 my-4 border-y border-border space-y-4">
+							<h2>MOVIES PURCHASED</h2>
+							<div
+								class="space-y-4 text-sm"
+								id="movies-purchased-list"
+							>
+								<div class="flex items-center justify-between">
+									<p>
+										Interstellar
+										<span class="text-muted-foreground"
+											>x1</span
+										>
+									</p>
+									<p class="font-medium">$30.00</p>
+								</div>
+								<div class="flex items-center justify-between">
+									<p>
+										Inception
+										<span class="text-muted-foreground"
+											>x2</span
+										>
+									</p>
+									<p class="font-medium">$20.00</p>
+								</div>
+								<div class="flex items-center justify-between">
+									<p>
+										Interstellar
+										<span class="text-muted-foreground"
+											>x1</span
+										>
+									</p>
+									<p class="font-medium">$30.00</p>
+								</div>
+							</div>
+						</div>
+	
+						<!-- Sale Total -->
+						<div class="flex items-center justify-between">
+							<h2>TOTAL</h2>
+							<p class="text-xl font-semibold">
+								$<span id="order-total-tag">100.00</span>
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="flex flex-col-reverse sm:flex-row items-center justify-between whitespace-nowrap gap-2">
+					<a class="card w-full sm:w-fit text-center" href="./index.html">Back to Home</a>
+					<a class="button-base w-full sm:w-auto" href="./movies.html"
+						>Continue Shopping <i class="bi bi-arrow-right"></i
+					></a>
+				</div>
+			</div>
+		</main>
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="../assets/js/confirmation.js" type="module"></script>
+	</body>
+</html>

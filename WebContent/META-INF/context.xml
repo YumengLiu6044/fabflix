@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Context>
+
+    <!-- Defines a Data Source Connecting to localhost moviedbexample-->
+    <Resource
+        name="jdbc/moviedb-ro"
+        auth="Container"
+        driverClassName="com.mysql.cj.jdbc.Driver"
+        type="javax.sql.DataSource"
+        username="mytestuser"
+        password="My6$Password"
+        factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+        maxTotal="100" maxIdle="30" maxWaitMillis="10000"
+        url="jdbc:mysql://mysql-secondary:3306/moviedb?autoReconnect=true&amp;allowPublicKeyRetrieval=true&amp;useSSL=false&amp;cachePrepStmts=true"
+    />
+    <Resource
+        name="jdbc/moviedb-rw"
+        auth="Container"
+        driverClassName="com.mysql.cj.jdbc.Driver"
+        type="javax.sql.DataSource"
+        username="mytestuser"
+        password="My6$Password"
+        factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+        maxTotal="100" maxIdle="30" maxWaitMillis="10000"
+        url="jdbc:mysql://mysql-primary:3306/moviedb?autoReconnect=true&amp;allowPublicKeyRetrieval=true&amp;useSSL=false&amp;cachePrepStmts=true"
+    />
+    <Environment name="redis/Address" type="java.lang.String" value="redis-service:6379"/>
+</Context>

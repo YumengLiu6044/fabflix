@@ -1,0 +1,11 @@
+movie-data.sql
+/.idea
+/target
+node_modules/
+package.json
+package-lock.json
+*.class
+*.jar
+/WebContent/WEB-INF/classes/
+/WebContent/WEB-INF/lib/
+csv_package

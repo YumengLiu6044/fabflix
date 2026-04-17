@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix Admin</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!-- Toastr -->
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+		/>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body class="p-0">
+		<main class="main-container">
+			<div class="w-full max-w-2xl space-y-5">
+				<div
+					class="flex flex-col sm:flex-row items-center justify-between gap-2"
+				>
+					<h1 class="text-3xl font-semibold">
+						<i class="bi bi-grid pr-4"></i>Employee Dashboard
+					</h1>
+
+					<select class="card w-fit" id="dashboard-select">
+						<option value="add-star-card">Add Star</option>
+						<option value="add-movie-card">Add Movie</option>
+						<option selected value="view-schema-card">
+							View Schema
+						</option>
+					</select>
+				</div>
+
+				<!-- Add Star card -->
+				<div
+					class="dashboard-div card p-6 space-y-2"
+					id="add-star-card"
+				>
+					<div class="space-y-1">
+						<div class="flex items-center gap-2">
+							<i class="bi bi-star text-xl"></i>
+							<h1 class="text-2xl font-medium">Add New Star</h1>
+						</div>
+						<p class="text-muted-foreground text-sm font-light">
+							Insert a new star into the database. Star name is
+							required, birth year is optional.
+						</p>
+					</div>
+
+					<form class="flex flex-col gap-4" id="add-star-form">
+						<div>
+							<label for="star-name" class="text-sm mb-1"
+								>Star Name
+								<span class="text-red-500">*</span></label
+							>
+							<input
+								id="star-name"
+								name="star-name"
+								class="card py-2"
+								placeholder="e.g. Tom Hanks"
+								required
+							/>
+						</div>
+						<div>
+							<label for="star-birth-year" class="text-sm mb-1"
+								>Birth Year (Optional)</label
+							>
+							<input
+								id="star-birth-year"
+								name="star-birth-year"
+								class="card py-2"
+								type="number"
+								inputmode="numeric"
+								pattern="[0-9]*"
+							/>
+						</div>
+						<button
+							id="add-star-button"
+							class="button-base text-sm"
+							type="submit"
+						>
+							Add Star
+						</button>
+					</form>
+				</div>
+
+				<!-- Add Movie card -->
+				<div
+					class="dashboard-div card p-6 space-y-4"
+					id="add-movie-card"
+				>
+					<div class="space-y-1">
+						<div class="flex items-center gap-2">
+							<i class="bi bi-film text-xl"></i>
+							<h1 class="text-2xl font-medium">Add New Movie</h1>
+						</div>
+						<p class="text-muted-foreground text-sm font-light">
+							Add a new movie with a single star (new or existing)
+							and a single genre (new or existing).
+						</p>
+					</div>
+
+					<form class="flex flex-col gap-4" id="add-movie-form">
+						<div
+							class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"
+						>
+							<div class="sm:col-span-2">
+								<label for="movie-title" class="text-sm mb-1"
+									>Movie Title
+									<span class="text-red-500">*</span></label
+								>
+								<input
+									id="movie-title"
+									name="movie-title"
+									class="card py-2"
+									required
+								/>
+							</div>
+							<div>
+								<label for="movie-year" class="text-sm mb-1"
+									>Release Year
+									<span class="text-red-500">*</span></label
+								>
+								<input
+									id="movie-year"
+									name="movie-year"
+									class="card py-2"
+									required
+								/>
+							</div>
+							<div>
+								<label for="movie-director" class="text-sm mb-1"
+									>Director
+									<span class="text-red-500">*</span></label
+								>
+								<input
+									id="movie-director"
+									name="movie-director"
+									class="card py-2"
+									required
+								/>
+							</div>
+							<div>
+								<label
+									for="movie-star-name"
+									class="text-sm mb-1"
+									>Star Name
+									<span class="text-red-500">*</span></label
+								>
+								<input
+									id="movie-star-name"
+									name="movie-star-name"
+									class="card py-2"
+									required
+								/>
+							</div>
+							<div>
+								<label for="movie-genre" class="text-sm mb-1"
+									>Genre
+									<span class="text-red-500">*</span></label
+								>
+								<input
+									id="movie-genre"
+									name="movie-genre"
+									class="card py-2"
+									required
+								/>
+							</div>
+						</div>
+
+						<button
+							id="add-movie-button"
+							class="button-base text-sm"
+							type="submit"
+						>
+							Add Movie
+						</button>
+					</form>
+				</div>
+
+				<!-- View schema -->
+				<div class="dashboard-div space-y-3" id="view-schema-card">
+				</div>
+			</div>
+		</main>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+		<script src="../assets/js/admin.js"></script>
+	</body>
+</html>

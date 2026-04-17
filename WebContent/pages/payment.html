@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!--CSS-->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body>
+		<main class="main-container">
+			<div class="w-full max-w-3xl space-y-5">
+				<!-- Back button -->
+				<a
+					id="back-button"
+					href="./checkout.html"
+					class="card w-fit flex items-center gap-2 hover-inverse font-medium"
+				>
+					<i class="bi bi-arrow-left"></i>
+					<p>Back to Check Out</p>
+				</a>
+
+				<div class="card p-6 space-y-4">
+					<!-- Header -->
+					<div class="flex items-center gap-4">
+						<i
+							class="bi bi-credit-card w-12 h-12 flex items-center justify-center text-2xl bg-blue-100 text-logo rounded-full"
+						></i>
+						<div class="flex flex-col gap-1">
+							<h1 class="text-2xl font-semibold">
+								Payment Details
+							</h1>
+							<p class="text-sm text-muted-foreground">
+								Complete your purchase
+							</p>
+						</div>
+					</div>
+
+					<div
+						class="card bg-gray-100 border-transparent flex items-center justify-between"
+					>
+						<p
+							class="text-sm text-muted-foreground"
+							id="item-count-tag"
+						>
+							1 item
+						</p>
+						<p class="font-semibold">
+							$<span id="item-total-tag">30.00</span>
+						</p>
+					</div>
+
+					<form class="w-full space-y-4 text-sm" id="payment-form">
+						<div class="flex items-center gap-4">
+							<div class="flex flex-col flex-1">
+								<label for="first-name">First Name</label>
+								<input
+									class="card"
+									required
+									id="first-name"
+									name="cc-first-name"
+									autocomplete="cc-given-name"
+								/>
+							</div>
+							<div class="flex flex-col flex-1">
+								<label for="last-name">Last Name</label>
+								<input
+									required
+									class="card"
+									id="last-name"
+									name="cc-last-name"
+									autocomplete="cc-family-name"
+								/>
+							</div>
+						</div>
+						<div class="flex flex-col">
+							<label for="card-number">Card Number</label>
+							<input
+								required
+								class="card"
+								id="card-number"
+								name="cc-number"
+								autocomplete="cc-number"
+							/>
+						</div>
+						<div class="flex flex-col">
+							<label for="expiration-date">Expiration Date</label>
+							<input
+								required
+								class="card"
+								id="expiration-date"
+								name="cc-expiration-date"
+								type="date"
+								autocomplete="cc-exp"
+							/>
+						</div>
+
+						<button
+							type="submit"
+							id="place-order-button"
+							class="card border-transparent button-base w-full gap-2"
+						>
+							<i class="bi bi-lock"></i>
+							<span>Place Order </span>
+							<span
+								>$<span id="place-order-total-tag"
+									>30.00</span
+								></span
+							>
+						</button>
+					</form>
+				</div>
+			</div>
+		</main>
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="../assets/js/payment.js" type="module"></script>
+	</body>
+</html>

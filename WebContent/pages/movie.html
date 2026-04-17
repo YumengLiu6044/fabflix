@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Fabflix</title>
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="../assets/images/favicon.png"
+		/>
+
+		<!-- Google Geist Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!--	Bootstrap Icons  -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+		/>
+
+		<!--CSS-->
+		<link rel="stylesheet" href="../assets/css/compiled-styles.css" />
+	</head>
+	<body>
+		<main class="main-container">
+			<div class="w-full max-w-4xl space-y-5">
+				<!-- Back button -->
+				<a
+					id="back-button"
+					href="./movies.html"
+					class="card w-fit flex items-center gap-2 hover-inverse font-medium"
+				>
+					<i class="bi bi-arrow-left"></i>
+					<p>Back to Search</p>
+				</a>
+
+				<!-- Movie card -->
+				<div class="card p-4">
+					<!-- Header -->
+					<div class="flex justify-between gap-4">
+						<div class="flex flex-col gap-2">
+							<h1
+								class="text-3xl font-semibold"
+								id="movie-title-tag"
+							></h1>
+
+							<div
+								class="flex flex-wrap gap-4 text-muted-foreground mt-3"
+							>
+								<div class="flex align-items-center gap-2">
+									<i class="bi bi-calendar-event"></i>
+									<span id="movie-year-tag"></span>
+								</div>
+
+								<div class="flex align-items-center gap-2">
+									<i class="bi bi-film"></i>
+									<span id="movie-director-tag"></span>
+								</div>
+							</div>
+						</div>
+
+						<!-- price + rating  -->
+						<div class="flex flex-col justify-between gap-4">
+							<div class="flex justify-end items-center gap-2">
+								<i
+									class="bi bi-star-fill text-yellow-500 text-2xl"
+								></i>
+								<span
+									class="text-3xl font-medium text-primary"
+									id="movie-rating-tag"
+									>8.8</span
+								>
+							</div>
+							<div
+								class="flex flex-col sm:flex-row sm:items-center gap-3 justify-end"
+							>
+								<p class="text-xl font-medium">
+									$<span id="price-tag"></span>
+								</p>
+								<div
+									class="items-center gap-4 hidden"
+									id="cart-element"
+								>
+									<button
+										id="remove-cart-button"
+										class="flex text-red-700 p-0.5 text-sm rounded-md hover:bg-red-50 transition-colors"
+									>
+										<i class="bi bi-trash"></i>
+									</button>
+									<div
+										class="flex items-center gap-2 border border-border rounded-md overflow-clip"
+									>
+										<button
+											id="reduce-cart-button"
+											class="border-r border-r-border px-2 hover:bg-neutral-100"
+										>
+											<i class="bi bi-dash"></i>
+										</button>
+										<p
+											id="cart-tag"
+											class="mx-2 text-center"
+										></p>
+										<button
+											id="increase-cart-button"
+											class="border-l border-l-border px-2 hover:bg-neutral-100"
+										>
+											<i class="bi bi-plus"></i>
+										</button>
+									</div>
+								</div>
+								<button class="button-base" id="add-to-cart-button">
+									<i class="bi bi-cart"></i>
+									Add to Cart
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Genres -->
+					<div class="mt-5">
+						<div class="font-medium flex items-center gap-4 mb-3">
+							<div class="header-icon">
+								<i class="bi bi-bookmark"></i>
+							</div>
+							Genres
+						</div>
+
+						<div
+							class="flex items-center flex-wrap gap-2"
+							id="genre-list"
+						></div>
+					</div>
+
+					<!-- Cast -->
+					<div class="mt-5">
+						<div class="font-medium flex items-center gap-4 mb-3">
+							<div class="header-icon">
+								<i class="bi bi-people"></i>
+							</div>
+							Cast
+						</div>
+
+						<div
+							class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"
+							id="star-list"
+						></div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+			integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<script src="../assets/js/movie.js" type="module"></script>
+	</body>
+</html>
